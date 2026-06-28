@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ד״ר אפרת בהר | ייעוץ אסטרטגי והטמעת בינה מלאכותית</title>
+<meta name="description" content="ד״ר אפרת בהר - ייעוץ אסטרטגי ותפעולי, ליווי מנהלים והטמעת בינה מלאכותית בארגונים." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#00447c; --navy-deep:#002d56; --orange:#f26921; --gold:#fbab18; --teal:#304d5a;
+    --bg:#ffffff; --bg-alt:#f4f6f9; --line:#e2e8f0;
+    --text:#0f1b2a; --muted:#51607a;
+    --font:'Assistant','Segoe UI',Arial,sans-serif;
+    --nav-h:72px; --footer-h:56px;
+    --shadow:0 10px 30px rgba(0,68,124,.08);
+    --shadow-h:0 18px 44px rgba(0,68,124,.16);
+    --dur:9s;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{font-family:var(--font);color:var(--text);background:var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{width:min(1140px,calc(100% - 56px));margin-inline:auto;}
+  .eyebrow{color:var(--orange);font-weight:700;letter-spacing:.04em;font-size:.95rem;margin-bottom:8px;}
+  h2.title{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:800;color:var(--navy-deep);margin-bottom:12px;}
+  .lead{color:var(--muted);font-size:1.05rem;max-width:760px;}
+
+  /* NAV */
+  header.nav{position:fixed;top:0;inset-inline:0;z-index:60;height:var(--nav-h);background:#ffffff;border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:100%;}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy-deep);cursor:pointer;}
+  .brand img{height:44px;width:auto;}
+  .nav-links{display:flex;align-items:center;gap:26px;}
+  .nav-links a{position:relative;color:var(--text);font-weight:600;font-size:.97rem;cursor:pointer;transition:color .2s;}
+  .nav-links a:hover{color:var(--navy);}
+  .nav-links a.active:not(.nav-cta){color:var(--orange);font-weight:700;}
+  .nav-links a.active:not(.nav-cta)::after{content:"";position:absolute;inset-inline:0;bottom:-9px;height:3px;border-radius:3px;background:var(--orange);}
+  .nav-links a.nav-cta{background:linear-gradient(135deg,var(--orange),var(--gold));color:#fff !important;padding:9px 20px;border-radius:10px;box-shadow:0 8px 18px rgba(242,105,33,.22);transition:transform .15s,box-shadow .2s;}
+  .nav-links a.nav-cta:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(242,105,33,.3);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;border-radius:10px;padding:11px 20px;transition:transform .15s,box-shadow .2s;cursor:pointer;border:none;font-family:inherit;font-size:1rem;}
+  .btn-primary{background:linear-gradient(135deg,var(--orange),var(--gold));color:#fff;box-shadow:0 10px 22px rgba(242,105,33,.25);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(242,105,33,.32);}
+  .nav-toggle{display:none;background:none;border:none;font-size:1.6rem;color:var(--navy-deep);cursor:pointer;}
+
+  /* STAGE / SLIDES */
+  .stage{position:fixed;top:var(--nav-h);inset-inline:0;bottom:var(--footer-h);overflow:hidden;}
+  .track{display:flex;height:100%;width:100%;direction:rtl;transition:transform .65s cubic-bezier(.65,0,.35,1);will-change:transform;}
+  .slide{flex:0 0 100%;height:100%;overflow-y:auto;direction:rtl;display:flex;align-items:safe center;padding:34px 84px;}
+  .slide-inner{width:100%;max-width:1280px;margin-inline:auto;}
+
+  .s-light{background:var(--bg);}
+  .s-alt{background:var(--bg-alt);}
+  .s-dark{background:linear-gradient(135deg,var(--navy-deep),var(--navy));color:#fff;position:relative;}
+  .s-dark::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 12%,rgba(251,171,24,.16),transparent 40%),radial-gradient(circle at 10% 92%,rgba(242,105,33,.14),transparent 42%);pointer-events:none;}
+  .s-dark .wrap{position:relative;z-index:1;}
+
+  /* HERO */
+  .hero-inner{max-width:1080px;display:grid;grid-template-columns:1fr 320px;gap:50px;align-items:center;}
+  .hero-main h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.15;margin-bottom:16px;}
+  .hero-main p{font-size:clamp(1.05rem,2.2vw,1.3rem);color:#dbe6f2;margin-bottom:26px;max-width:600px;}
+  .chips{display:grid;grid-auto-rows:1fr;gap:12px;}
+  .svc-chip{width:100%;min-height:58px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:inherit;font-size:.95rem;font-weight:600;line-height:1.25;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:10px 16px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s,color .2s;}
+  .svc-chip:hover{background:rgba(251,171,24,.16);border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+  .card.flash{box-shadow:0 0 0 3px var(--gold),var(--shadow-h);}
+
+  /* SERVICES */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 18px;box-shadow:var(--shadow);border-top:4px solid var(--navy);}
+  .card:nth-child(3n+2){border-top-color:var(--orange);}
+  .card:nth-child(3n){border-top-color:var(--gold);}
+  .card h3{font-size:1.08rem;font-weight:800;color:var(--navy-deep);margin-bottom:4px;line-height:1.3;}
+  .card .sub{color:var(--orange);font-weight:700;font-size:.86rem;margin-bottom:8px;display:block;}
+  .card p{color:var(--muted);font-size:.92rem;line-height:1.55;}
+  .closing{margin-top:18px;text-align:center;color:var(--muted);font-size:1rem;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:280px 1fr;gap:42px;align-items:start;margin-top:18px;}
+  .photo-box{width:280px;height:340px;border-radius:16px;background:var(--bg-alt);border:1px dashed #b9c6d8;display:flex;align-items:center;justify-content:center;color:#8194ab;font-weight:600;overflow:hidden;box-shadow:var(--shadow);}
+  .photo-box img{width:100%;height:100%;object-fit:cover;}
+  .about-text p{color:var(--muted);font-size:1.02rem;margin-bottom:14px;}
+  .quote{border-inline-start:4px solid var(--gold);background:var(--bg-alt);padding:15px 20px;border-radius:0 12px 12px 0;color:var(--navy-deep);font-weight:600;font-size:1.05rem;margin:6px 0 18px;}
+  .creds{list-style:none;display:grid;gap:8px;}
+  .creds li{position:relative;padding-inline-start:24px;color:var(--text);font-size:.98rem;}
+  .creds li::before{content:"";position:absolute;inset-inline-start:0;top:10px;width:9px;height:9px;border-radius:50%;background:var(--orange);}
+
+  /* PROCESS */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:24px;}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 16px;box-shadow:var(--shadow);}
+  .step .num{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:12px;}
+  .step h4{font-size:1rem;color:var(--navy-deep);font-weight:800;margin-bottom:5px;}
+  .step p{color:var(--muted);font-size:.9rem;line-height:1.5;}
+  .principles{margin-top:24px;text-align:center;color:var(--navy-deep);font-weight:700;font-size:1.02rem;}
+
+  /* CONTACT */
+  .contact-center{text-align:center;}
+  .contact-sub{color:#cdddf0;font-size:1.05rem;margin:-2px 0 28px;}
+  .contact-info{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;margin-bottom:30px;}
+  .contact-info p{margin:0;color:#dbe6f2;font-size:1.06rem;display:inline-flex;align-items:center;}
+  .contact-info a{color:#fff;font-weight:600;}
+  .ci-ic{display:inline-flex;align-items:center;color:var(--gold);margin-inline-end:12px;}
+  .ci-ic svg{width:22px;height:22px;}
+  form{display:grid;gap:12px;max-width:480px;margin-inline:auto;text-align:right;}
+  form input,form textarea{font-family:inherit;font-size:1rem;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;}
+  form input::placeholder,form textarea::placeholder{color:#b8c8dc;}
+  form button{justify-self:center;}
+  /* persistent bottom footer */
+  .site-footer{position:fixed;bottom:0;inset-inline:0;height:var(--footer-h);z-index:54;background:#eaeff6;border-top:1px solid var(--line);}
+  .foot-wrap{height:100%;width:min(1180px,calc(100% - 48px));margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .foot-copy{font-size:.9rem;color:var(--muted);}
+  .foot-copy a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+  .foot-contact{display:flex;align-items:center;gap:16px;}
+  .fic{display:inline-flex;align-items:center;justify-content:center;color:var(--navy);transition:color .2s,transform .15s;}
+  .fic:hover{color:var(--orange);transform:translateY(-1px);}
+  .fic svg{width:21px;height:21px;}
+  /* cookie consent */
+  .cookie-banner{position:fixed;inset-inline-start:20px;bottom:calc(var(--footer-h) + 16px);z-index:70;width:min(380px,calc(100% - 40px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,45,86,.22);padding:18px 20px;}
+  .cookie-banner p{font-size:.92rem;color:var(--muted);line-height:1.6;margin-bottom:12px;}
+  .cookie-banner a{color:var(--navy);font-weight:600;text-decoration:underline;}
+  .cookie-actions{display:flex;gap:10px;}
+  .ck-accept,.ck-decline{font-family:inherit;font-weight:700;font-size:.92rem;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;transition:transform .15s;}
+  .ck-accept{background:linear-gradient(135deg,var(--orange),var(--gold));color:#fff;}
+  .ck-accept:hover{transform:translateY(-1px);}
+  .ck-decline{background:var(--bg-alt);color:var(--navy-deep);border:1px solid var(--line);}
+
+  /* CONTROLS */
+  .arrow{position:fixed;top:calc(50% + var(--nav-h)/2);transform:translateY(-50%);z-index:55;width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.92);color:var(--navy-deep);box-shadow:var(--shadow-h);font-size:1.7rem;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .2s;}
+  .arrow:hover{transform:translateY(-50%) scale(1.08);background:#fff;}
+  .arrow.next{inset-inline-end:18px;}      /* קדימה - צד שמאל */
+  .arrow.prev{inset-inline-start:18px;}    /* אחורה - צד ימין */
+
+  .dock{position:fixed;bottom:9px;inset-inline:0;z-index:57;display:flex;align-items:center;justify-content:center;gap:16px;pointer-events:none;}
+  .dock .playpause,.dock .dots{pointer-events:auto;}
+  .dots{display:flex;gap:9px;}
+  .dot{width:11px;height:11px;border-radius:50%;border:none;background:#c2cede;cursor:pointer;padding:0;transition:background .2s,transform .2s;}
+  .dot.active{background:var(--orange);transform:scale(1.25);}
+  .playpause{width:38px;height:38px;border-radius:50%;border:none;background:var(--navy-deep);color:#fff;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);}
+
+  /* progress (drives autoplay timing) */
+  .progress{position:fixed;top:var(--nav-h);inset-inline:0;height:3px;z-index:56;background:rgba(0,0,0,.06);}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--gold));animation:prog var(--dur) linear infinite;}
+  @keyframes prog{from{width:0}to{width:100%}}
+
+  @media(max-width:920px){
+    .cards{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .about-grid{grid-template-columns:1fr;}
+    .photo-box{width:100%;max-width:300px;}
+    .contact-grid{grid-template-columns:1fr;}
+    .hero-inner{grid-template-columns:1fr;gap:30px;}
+    .chips{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:640px){
+    :root{--footer-h:72px;}
+    .cards{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+    .nav-links.open{display:flex;position:absolute;top:var(--nav-h);inset-inline:0;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:18px 28px;gap:14px;}
+    .nav-links.open a{padding:6px 0;}
+    .arrow{display:none;}
+    .slide{padding:26px 22px;}
+    .chips{grid-template-columns:1fr;}
+    .hero-inner{gap:26px;}
+    .hero-main h1{font-size:clamp(2rem,9vw,2.6rem);}
+    .about-grid{gap:24px;}
+    .foot-extra{display:none;}
+    .foot-wrap{flex-direction:column;justify-content:center;gap:6px;width:calc(100% - 28px);}
+    .foot-copy{font-size:.76rem;text-align:center;}
+    .foot-contact{gap:20px;}
+    .dock{bottom:calc(var(--footer-h) + 8px);}
+    .cookie-banner{inset-inline:16px;bottom:calc(var(--footer-h) + 10px);width:auto;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .track{transition:none;}
+    .progress-bar{animation:none;}
+  }
+
+  /* ===== THEME: BOLD DARK (override) ===== */
+  .s-light{background:#0a1322;}
+  .s-alt{background:#0d1a30;}
+  .s-dark{background:linear-gradient(135deg,#05101f,#0a2240);}
+  h2.title{color:#fff;font-size:clamp(1.9rem,3.8vw,2.9rem);letter-spacing:-.01em;}
+  .lead{color:#a9bcd6;font-size:1.1rem;}
+  .cards .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 44px rgba(0,0,0,.45);border-top-width:4px;}
+  .card:nth-child(3n+1){border-top-color:#37c0ff;}
+  .card:nth-child(3n+2){border-top-color:var(--orange);}
+  .card:nth-child(3n){border-top-color:var(--gold);}
+  .card h3{color:#fff;}
+  .card p{color:#b7c5da;}
+  .card .sub{color:var(--gold);}
+  .closing{color:#9db0c8;}
+  .about-text p{color:#b7c5da;}
+  .quote{background:rgba(255,255,255,.05);color:#fff;}
+  .creds li{color:#cfdaeb;}
+  .photo-box{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2);color:#8aa0bd;box-shadow:0 16px 44px rgba(0,0,0,.45);}
+  .step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 44px rgba(0,0,0,.45);}
+  .step h4{color:#fff;}
+  .step p{color:#b7c5da;}
+  .step .num{box-shadow:0 0 0 4px rgba(55,192,255,.12);}
+  .principles{color:var(--gold);letter-spacing:.01em;}
+  .hero-main h1{font-size:clamp(2.4rem,6vw,4rem);background:linear-gradient(90deg,#fff 40%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .btn-primary{box-shadow:0 0 0 1px rgba(251,171,24,.4),0 14px 34px rgba(242,105,33,.45);}
+  .svc-chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);}
+  .arrow{background:rgba(13,26,48,.9);color:#fff;border:1px solid rgba(255,255,255,.18);}
+  .arrow:hover{background:#0d1a30;}
+
+  /* ===== ACCESSIBILITY ===== */
+  .skip-link{position:fixed;top:-80px;inset-inline-start:12px;z-index:200;background:#fff;color:var(--navy-deep);padding:10px 18px;border-radius:8px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.3);transition:top .2s;}
+  .skip-link:focus{top:10px;}
+  a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px;}
+  .closing{color:#b7c5da;}
+  .contact-sub{color:#dbe6f2;}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#stage">דלג לתוכן הראשי</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand" data-slide="0" role="button" tabindex="0" aria-label="ד״ר אפרת בהר - לעמוד הבית">
+      <img src="logo-white.jpg" alt="ד״ר אפרת בהר" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+      <span style="display:none">ד״ר אפרת בהר</span>
+    </div>
+    <nav class="nav-links" id="navlinks" aria-label="ניווט ראשי">
+      <a data-slide="1" role="button" tabindex="0">שירותים</a>
+      <a data-slide="2" role="button" tabindex="0">אודות</a>
+      <a data-slide="3" role="button" tabindex="0">תהליך</a>
+      <a class="nav-cta" data-slide="4" role="button" tabindex="0">צור קשר</a>
+    </nav>
+    <button class="nav-toggle" aria-label="פתיחת תפריט" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<div class="progress"><div class="progress-bar" id="progbar"></div></div>
+
+<div class="stage" id="stage" role="region" aria-label="תוכן האתר" tabindex="-1">
+  <div class="track" id="track">
+
+    <!-- 0 · HERO -->
+    <section class="slide s-dark">
+      <div class="wrap hero-inner">
+        <div class="hero-main">
+          <h1>ד״ר אפרת בהר</h1>
+          <p>ייעוץ אסטרטגי ותפעולי, ליווי מנהלים והטמעת בינה מלאכותית בארגונים</p>
+          <button class="btn btn-primary" data-slide="4">לשיחת היכרות</button>
+        </div>
+        <div class="hero-services">
+          <div class="chips">
+            <button class="svc-chip" data-slide="1" data-card="0">הטמעת בינה מלאכותית בארגונים</button>
+            <button class="svc-chip" data-slide="1" data-card="1">Fractional CAIO</button>
+            <button class="svc-chip" data-slide="1" data-card="2">ליווי מנהלים בעידן ה-AI</button>
+            <button class="svc-chip" data-slide="1" data-card="3">קורסים והכשרות GenAI</button>
+            <button class="svc-chip" data-slide="1" data-card="4">מתודולוגיה ותהליכים - Office of the CIO</button>
+            <button class="svc-chip" data-slide="1" data-card="5">ניהול פרויקטים ופורטפוליו</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 · SERVICES -->
+    <section class="slide s-alt">
+      <div class="wrap slide-inner">
+        <h2 class="title">ליווי המחבר אסטרטגיה, תהליכים, טכנולוגיה ואנשים</h2>
+        <p class="lead">אני מלווה ארגונים, הנהלות ומערכי IT בתהליכים המחברים בין אסטרטגיה, תהליכי עבודה, טכנולוגיה ואנשים - מהפיכת כיוונים עסקיים לתוכניות ישימות ועד תוצאות מדידות. השירותים ניתנים במודל מותאם: אבחון ממוקד, סדנה, פרויקט מוגדר או ליווי מתמשך.</p>
+        <div class="cards">
+          <div class="card" id="card-0"><h3>הטמעת בינה מלאכותית בארגונים</h3><span class="sub">להפוך את פוטנציאל ה-AI לערך עסקי מדיד</span><p>הערכת בשלות וזיהוי הזדמנויות, תעדוף יוזמות ובניית מפת דרכים, הטמעה, אימוץ, מדידה ושיפור מתמשך - כולל ממשל וניהול סיכונים: אבטחת מידע, פרטיות, רגולציה ואתיקה.</p></div>
+          <div class="card" id="card-1"><h3>Fractional CAIO</h3><span class="sub">הובלת תחום ה-AI במודל גמיש ומותאם</span><p>גיבוש אסטרטגיית AI, בניית Roadmap ותוכנית עבודה, ניהול Backlog ותעדוף Use Cases, הקמת Governance, מדדי ROI וליווי החלטות טכנולוגיה, ספקים והשקעות.</p></div>
+          <div class="card" id="card-2"><h3>ליווי מנהלים בעידן ה-AI</h3><span class="sub">AI Readiness למנהלים עסוקים</span><p>תוכנית ליווי אישית, קצרה וממוקדת: מיפוי משימות ניהוליות, בחירת כלים ושיטות עבודה, תרגול מעשי, פיתוח מיינדסט ניהולי ובניית עוזר AI אישי.</p></div>
+          <div class="card" id="card-3"><h3>קורסים והכשרות GenAI</h3><span class="sub">הכשרות מעשיות שמתחברות לעבודה האמיתית</span><p>בנייה והעברה של קורסים, סדנאות והכשרות בהתאמה לארגון ולקהל היעד: שימוש אחראי, סדנאות למנהלים, בניית עוזרים ו-Agents והכשרת AI Champions.</p></div>
+          <div class="card" id="card-4"><h3>מתודולוגיה ותהליכים - Office of the CIO</h3><span class="sub">להפוך את מערך ה-IT לשותף אסטרטגי</span><p>חיבור האסטרטגיה לתוכנית העבודה, יעדים, KPIs ו-OKRs, תכנון שנתי ורבעוני, תעדוף יוזמות, ממשקים, פורומי החלטה, זיהוי צווארי בקבוק ודשבורדים ניהוליים.</p></div>
+          <div class="card" id="card-5"><h3>ניהול פרויקטים ופורטפוליו</h3><span class="sub">מנגנוני ניהול שמאפשרים ליוזמות להתקדם</span><p>ניהול פרויקטים ותוכניות אסטרטגיות, הקמה או חיזוק של PMO, מתודולוגיות ובקרה, וניהול פורטפוליו: תעדוף, קיבולת, סיכונים, אבני דרך ודיווח להנהלה.</p></div>
+        </div>
+        <p class="closing">כל שירות ניתן בהתאמה לצורכי הארגון, לשלב הבשלות וליעדים העסקיים.</p>
+      </div>
+    </section>
+
+    <!-- 2 · ABOUT -->
+    <section class="slide s-light">
+      <div class="wrap slide-inner">
+        <h2 class="title">ד״ר אפרת בהר</h2>
+        <div class="about-grid">
+          <div class="photo-box"><img src="profile.jpg" alt="ד״ר אפרת בהר" onerror="this.style.display='none';this.parentNode.innerHTML='מקום לתמונת פרופיל'"></div>
+          <div class="about-text">
+            <p>ד״ר אפרת בהר - יועצת ומנטורית, בעלת כ-20 שנות ניסיון בתפקידי ניהול, ייעוץ וליווי אסטרטגי. עבודתי מתמקדת בהטמעת בינה מלאכותית בארגונים, מתוך דגש על יצירת ערך עסקי ופרקטיות, שילוב הבנה אסטרטגית ועסקית וראייה מערכתית רחבה.</p>
+            <p>צברתי ניסיון רב בניהול פרויקטים ופורטפוליו, בפיתוח תהליכים חדשניים, בהובלת שיתופי פעולה חוצי-ארגון ובליווי מנהלים, ומתוך כך אני מבינה לעומק את עמדת המנהל/ת ואת האתגרים שבפניו.</p>
+            <div class="quote">"אני מאמינה בפיתוח פתרונות ממוקדים ופרקטיים, המובילים לתוצאות מהירות, תוך תכלול הגורמים והשיקולים הרחבים בצורה הוליסטית ואפקטיבית."</div>
+            <ul class="creds">
+              <li>מוסמכת PMP מטעם הארגון הבינלאומי לניהול פרויקטים (PMI)</li>
+              <li>בוגרת הכשרת מנטורים, הכשרת מגשרים והכשרת דירקטורים</li>
+              <li>בוגרת סדנת Strategic Innovation Roadmapping באוניברסיטת קיימברידג׳</li>
+              <li>בוגרת תכנית Voice of the Customer בהנחיית Dan Adams</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · PROCESS -->
+    <section class="slide s-alt">
+      <div class="wrap slide-inner">
+        <h2 class="title">תהליך מובנה, חד וממוקד</h2>
+        <p class="lead">העבודה מתנהלת בתהליך מובנה, חד וממוקד, המותאם לכל ארגון בנפרד. כל שלב נשען על קודמו ומאפשר התקדמות מבוססת-נתונים - מהבנת ההקשר ועד למדידה ושיפור מתמשך.</p>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><h4>אבחון והבנת ההקשר</h4><p>היכרות עם הארגון, היעדים והאתגרים, ומיפוי המצב הקיים - אנשים, תהליכים, נתונים וטכנולוגיה.</p></div>
+          <div class="step"><div class="num">2</div><h4>מיפוי ותעדוף</h4><p>זיהוי ההזדמנויות ונקודות המינוף, ותעדופן לפי ערך עסקי ומורכבות מימוש.</p></div>
+          <div class="step"><div class="num">3</div><h4>תכנון ושרשור יעדים</h4><p>תרגום האסטרטגיה לתכניות עבודה ולאבני דרך מדידות, והגדרת מדדי הצלחה ומנגנוני מעקב.</p></div>
+          <div class="step"><div class="num">4</div><h4>מימוש וליווי</h4><p>ליווי צמוד של ההטמעה והביצוע, והתאמת הכלים והתהליכים בפועל לאורך הדרך.</p></div>
+          <div class="step"><div class="num">5</div><h4>מדידה ושיפור מתמשך</h4><p>מעקב אחר התוצאות מול היעדים, הפקת לקחים, ועיגון השינוי בתהליכי העבודה.</p></div>
+        </div>
+        <p class="principles">מיקוד בערך העסקי · פרקטיות ותוצאות מהירות · ראייה מערכתית והוליסטית · שקיפות ומדידה</p>
+      </div>
+    </section>
+
+    <!-- 4 · CONTACT -->
+    <section class="slide s-dark contact">
+      <div class="wrap slide-inner contact-center">
+        <h2 class="title" style="color:#fff">נעים להכיר - בואו נדבר</h2>
+        <p class="contact-sub">מוזמנים ליצור קשר - אשמח לשמוע ולחשוב יחד על הצעד הבא.</p>
+        <div class="contact-info">
+            <p><span class="ci-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.85 21 3 13.15 3 3.99 3 3.44 3.45 3 4 3h3.5c.55 0 1 .45 1 1 0 1.25.2 2.46.57 3.58.11.35.03.74-.24 1.02L6.6 10.8z"/></svg></span><a href="tel:0527561035">052-7561035</a></p>
+            <p><span class="ci-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.477-.667zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></span><a href="https://wa.me/972527561035" target="_blank" rel="noopener">WhatsApp</a></p>
+            <p><span class="ci-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><a href="mailto:efrat@efratbehar.co.il?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8">efrat@efratbehar.co.il</a></p>
+            <p><span class="ci-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 .02 5 2.5 2.5 0 0 0-.02-5zM3 9h4v12H3V9zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9V9z"/></svg></span><a href="https://www.linkedin.com/in/efrat-behar" target="_blank" rel="noopener">linkedin.com/in/efrat-behar</a></p>
+          </div>
+          <form onsubmit="alert('תודה! הטופס להדגמה בלבד - יש לחבר אותו לשירות שליחת מיילים.');return false;">
+            <input type="text" placeholder="שם מלא" aria-label="שם מלא" required />
+            <input type="email" placeholder="אימייל" aria-label="כתובת אימייל" required />
+            <textarea placeholder="הודעה" rows="4" aria-label="הודעה" required></textarea>
+            <button type="submit" class="btn btn-primary">שליחה</button>
+          </form>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<button class="arrow next" id="btnNext" aria-label="הבא">›</button>
+<button class="arrow prev" id="btnPrev" aria-label="הקודם">‹</button>
+
+<div class="dock">
+  <button class="playpause" id="btnPlay" aria-label="השהה/נגן">⏸</button>
+  <div class="dots" id="dots"></div>
+</div>
+
+<footer class="site-footer">
+  <div class="foot-wrap">
+    <div class="foot-copy">© 2022 Efrat Behar<span class="foot-extra"> · כל הזכויות שמורות</span> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
+    <div class="foot-contact">
+      <a href="https://wa.me/972527561035" target="_blank" rel="noopener" class="fic" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.477-.667zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
+      <a href="tel:0527561035" class="fic" aria-label="טלפון"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.85 21 3 13.15 3 3.99 3 3.44 3.45 3 4 3h3.5c.55 0 1 .45 1 1 0 1.25.2 2.46.57 3.58.11.35.03.74-.24 1.02L6.6 10.8z"/></svg></a>
+      <a href="mailto:efrat@efratbehar.co.il?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8" class="fic" aria-label="אימייל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+      <a href="https://www.linkedin.com/in/efrat-behar" target="_blank" rel="noopener" class="fic" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 .02 5 2.5 2.5 0 0 0-.02-5zM3 9h4v12H3V9zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9V9z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner" hidden>
+  <p>אתר זה משתמש בעוגיות (Cookies) לשיפור חוויית הגלישה, לניתוח השימוש באתר ולצורכי תפעול ואבטחה. המשך הגלישה מהווה הסכמה לשימוש בעוגיות. לפרטים נוספים ניתן לעיין ב<a href="privacy.html">מדיניות הפרטיות</a>.</p>
+  <div class="cookie-actions">
+    <button class="ck-accept" id="ckAccept">אישור</button>
+    <button class="ck-decline" id="ckDecline">דחייה</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('cookieBanner'); if(!b) return;
+  var ok=false; try{ ok=!!localStorage.getItem('cookieConsent'); }catch(e){}
+  if(!ok){ b.hidden=false; }
+  function set(v){ try{ localStorage.setItem('cookieConsent',v); }catch(e){} b.hidden=true; }
+  document.getElementById('ckAccept').addEventListener('click',function(){ set('accepted'); });
+  document.getElementById('ckDecline').addEventListener('click',function(){ set('declined'); });
+})();
+</script>
+
+<script>
+(function(){
+  var track = document.getElementById('track');
+  var slides = track.children;
+  var count = slides.length;
+  var index = 0;
+  var userPaused = false;
+
+  var prog = document.getElementById('progbar');
+  var dotsWrap = document.getElementById('dots');
+  var navAnchors = document.querySelectorAll('[data-slide]');
+  var playBtn = document.getElementById('btnPlay');
+
+  // build dots
+  for(var i=0;i<count;i++){
+    var d=document.createElement('button');
+    d.className='dot'+(i===0?' active':'');
+    d.setAttribute('data-slide',i);
+    d.setAttribute('aria-label','שקופית '+(i+1));
+    dotsWrap.appendChild(d);
+  }
+  var dots = dotsWrap.children;
+
+  function render(){
+    track.style.transform = 'translateX(' + (index*100) + '%)';
+    for(var i=0;i<count;i++){ dots[i].classList.toggle('active', i===index); }
+    document.querySelectorAll('.nav-links a[data-slide]').forEach(function(a){
+      a.classList.toggle('active', parseInt(a.getAttribute('data-slide'),10)===index);
+    });
+    restartProgress();
+  }
+  function go(i){ index = (i+count)%count; render(); }
+  function next(){ go(index+1); }
+  function prev(){ go(index-1); }
+
+  var DUR=[5,9,9,9,9]; // שניות לכל שקופית - הראשונה קצרה יותר
+  function restartProgress(){
+    if(!prog) return;
+    var d = DUR[index] || 9;
+    prog.style.animation='none'; void prog.offsetWidth;
+    prog.style.animation='prog '+d+'s linear infinite';
+    if(userPaused){ prog.style.animationPlayState='paused'; }
+  }
+  function pause(){ if(prog) prog.style.animationPlayState='paused'; }
+  function play(){ if(prog && !userPaused) prog.style.animationPlayState='running'; }
+
+  // autoplay is driven by the progress bar finishing each loop
+  if(prog){ prog.addEventListener('animationiteration', function(){ next(); }); }
+
+  // controls
+  document.getElementById('btnNext').addEventListener('click', next);
+  document.getElementById('btnPrev').addEventListener('click', prev);
+  navAnchors.forEach(function(a){
+    function act(){ go(parseInt(a.getAttribute('data-slide'),10)); document.getElementById('navlinks').classList.remove('open'); }
+    a.addEventListener('click', act);
+    if(a.tagName!=='BUTTON'){
+      a.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
+    }
+  });
+
+  // hero service chips → move to services slide and highlight the matching card
+  document.querySelectorAll('.svc-chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      var ci = c.getAttribute('data-card');
+      setTimeout(function(){
+        var card = document.getElementById('card-'+ci);
+        if(card){
+          card.scrollIntoView({behavior:'smooth', block:'center'});
+          card.classList.add('flash');
+          setTimeout(function(){ card.classList.remove('flash'); }, 1800);
+        }
+      }, 160);
+    });
+  });
+  dotsWrap.addEventListener('click', function(e){
+    var b=e.target.closest('.dot'); if(b) go(parseInt(b.getAttribute('data-slide'),10));
+  });
+
+  // pause on mouse over the stage; resume on leave (unless user paused)
+  var stage = document.getElementById('stage');
+  stage.addEventListener('mouseenter', pause);
+  stage.addEventListener('mouseleave', play);
+
+  // play / pause toggle
+  playBtn.addEventListener('click', function(){
+    userPaused = !userPaused;
+    if(userPaused){ pause(); playBtn.textContent='▶'; }
+    else{ play(); playBtn.textContent='⏸'; }
+  });
+
+  // keyboard: in RTL, Left = forward, Right = back
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowLeft') next();
+    else if(e.key==='ArrowRight') prev();
+  });
+
+  // wheel / scroll navigation (with internal-scroll awareness + throttle)
+  var wheelLock=0;
+  stage.addEventListener('wheel', function(e){
+    var s = slides[index];
+    var canScroll = s.scrollHeight > s.clientHeight + 1;
+    if(canScroll){
+      var atTop = s.scrollTop <= 0;
+      var atBottom = s.scrollTop + s.clientHeight >= s.scrollHeight - 1;
+      if(e.deltaY > 0 && !atBottom) return;   // עוד תוכן למטה - גלילה פנימית
+      if(e.deltaY < 0 && !atTop) return;       // עוד תוכן למעלה - גלילה פנימית
+    }
+    e.preventDefault();
+    var now = Date.now();
+    if(now - wheelLock < 900) return;          // מניעת דילוג מהיר מדי
+    wheelLock = now;
+    if(e.deltaY > 0) next(); else if(e.deltaY < 0) prev();
+  }, {passive:false});
+
+  // touch swipe (horizontal) for mobile, while keeping vertical scroll inside a slide
+  var tsX=0, tsY=0, tsT=0;
+  stage.addEventListener('touchstart', function(e){
+    var t=e.changedTouches[0]; tsX=t.clientX; tsY=t.clientY; tsT=Date.now();
+    if(!userPaused){ userPaused=true; pause(); playBtn.textContent='▶'; } // stop autoplay once the user interacts
+  }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    var t=e.changedTouches[0];
+    var dx=t.clientX-tsX, dy=t.clientY-tsY, dt=Date.now()-tsT;
+    if(dt<800 && Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.4){
+      if(dx>0) next(); else prev();   // swipe right = forward, swipe left = back
+    }
+  }, {passive:true});
+
+  render();
+})();
+</script>
+
+</body>
+</html>
