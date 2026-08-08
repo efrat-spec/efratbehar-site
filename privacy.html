@@ -3,15 +3,26 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8NYKH7CXVQ"></script>
+<!-- Google Analytics (consent-gated) -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-8NYKH7CXVQ');
+(function(){
+  var GA_ID='G-8NYKH7CXVQ';
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);} window.gtag=gtag;
+  window.loadGA=function(){
+    if(window.__gaLoaded) return; window.__gaLoaded=true;
+    var s=document.createElement('script'); s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', GA_ID, {anonymize_ip:true});
+  };
+  try{ if(localStorage.getItem('cookieConsent')==='accepted'){ window.loadGA(); } }catch(e){}
+})();
 </script>
 <title>מדיניות פרטיות | ד״ר אפרת בהר</title>
+<link rel="canonical" href="https://efratbehar.co.il/privacy.html" />
+<meta name="robots" content="index, follow" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
